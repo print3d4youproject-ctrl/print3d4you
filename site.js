@@ -19,6 +19,7 @@
   }
 
   const catalog = Array.isArray(window.PRINT_CATALOG) ? window.PRINT_CATALOG : [];
+  const gameBoys = Array.isArray(window.GAME_BOY_CATALOG) ? window.GAME_BOY_CATALOG : [];
   // Home console showcase: use the refreshed ambient product photos only.
   const consoleNintendoImages = [
     'game-boy-con-console.png',
@@ -37,7 +38,8 @@
     const groups = [
       { images: ['site_images/quadro_inter_1.jpg','site_images/quadro_milan_1.jpg','site_images/quadro_juve_1.jpg','site_images/quadro_napoli_1.jpg'], text: 'La squadra del cuore, in rilievo.', link: 'quadri.html', label: 'Scopri i quadri →', alt: 'Quadro con logo di squadra in rilievo', index: 0 },
       { images: [...new Set(catalog.filter(p => p.type === 'giochi').map(p => p.image))], text: 'I tuoi titoli preferiti, in primo piano.', link: 'espositori-giochi.html', label: 'Scopri gli espositori giochi →', alt: 'Espositore per videogiochi', index: -1 },
-      { images: consoleNintendoImages, text: 'Una vetrina per la tua collezione Nintendo.', link: 'espositori-console.html', label: 'Scopri gli stand console →', alt: 'Console Nintendo esposta sul proprio supporto', index: -1 }
+      { images: consoleNintendoImages, text: 'Una vetrina per la tua collezione Nintendo.', link: 'espositori-console.html', label: 'Scopri gli stand console →', alt: 'Console Nintendo esposta sul proprio supporto', index: -1 },
+      { images: gameBoys.map(product => product.image), text: 'Il Game Boy di sempre, con il tuo carattere.', link: 'game-boy.html', label: 'Scopri i Game Boy personalizzati →', alt: 'Game Boy Color personalizzato e revisionato', index: -1 }
     ];
     const initial = hero.querySelector('img');
     const nextImage = initial.cloneNode(); nextImage.removeAttribute('fetchpriority'); nextImage.alt = ''; nextImage.setAttribute('aria-hidden', 'true');
@@ -177,9 +179,10 @@
     const status = document.querySelector('#search-status');
     const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const entries = catalog.map(product => {
-      const name = /^Stand PS[234] /.test(product.name) && !product.name.startsWith('Stand PSP') ? 'Stand PS2 Slim / Fat' : product.name;
+      const name = /^Stand PS[234] /.test(product.name) && !product.name.includes('porta controller') ? 'Stand PS2 Slim / Fat' : product.name;
       return { name: product.name, category: product.type === 'giochi' ? 'Espositori giochi' : 'Stand console', href: (product.type === 'giochi' ? 'espositori-giochi.html' : 'espositori-console.html') + '#' + slug(name) };
     });
+    gameBoys.forEach(product => entries.push({ name: product.name, category: 'Game Boy personalizzati', href: 'game-boy.html#' + product.id }));
     ['Inter','Milan','Juve','Napoli'].forEach(team => entries.push({ name: 'Quadro ' + team, category: 'Quadri', href: 'quadri.html#quadro-' + team.toLowerCase() }));
     const normalise = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/play\s*station/g, 'ps').replace(/nintendo\s*switch/g, 'switch').replace(/game\s*boy/g, 'gameboy').replace(/juventus/g, 'juve').replace(/[^a-z0-9]+/g, ' ').trim();
     const updateSearch = () => {
@@ -329,7 +332,7 @@
     const variant = (params.get('variante') || '').trim().slice(0, 200);
     const quantity = Number(params.get('quantita'));
     const validQuantity = Number.isInteger(quantity) && quantity >= 1 && quantity <= 999;
-    const lookupName = name === 'Stand PS2 Slim / Fat' && variant
+    const lookupName = (name === 'Stand PS2 Fat' || name === 'Stand PS2 Slim / Fat') && variant
       ? 'Stand ' + ({ Slim: 'PS2 Slim', 'Fat (PS2 originale)': 'PS2 Fat' }[variant] || variant)
       : name;
     const unit = catalog.find(item => item.name === lookupName && Number.isInteger(item.price));
@@ -356,12 +359,35 @@
       .replace(/[’‘]/g, "'").replace(/[–—−]/g, '-').replace(/×/g, 'x')
       .replace(/\p{Zs}/gu, ' ').normalize('NFD').replace(/\p{M}/gu, '');
     const summary = ['Prodotto: ' + name, ...rows.map(([label, value]) => label + ': ' + value)].join('\r\n');
-    const subject = "Richiesta d'acquisto - " + emailText(name);
-    const body = 'Ciao DAMA_Lab, vorrei acquistare:\r\n\r\n' + emailText(summary) + '\r\n\r\nLocalita di consegna:\r\n';
+    const subject = "Informazioni - " + emailText(name);
+    const body = 'Ciao DAMA_Lab, sono interessato e vorrei maggiori informazioni:\r\n\r\n' + emailText(summary) + '\r\n\r\nRichiesta senza impegno di acquisto.\r\nLocalita di consegna (facoltativa):\r\n';
     return 'mailto:print3d4you.project@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
-  document.querySelectorAll('.quick-quote-form').forEach(form => {
+  document.querySelectorAll('[data-console-request]').forEach(form => {
+    const link = form.querySelector('[data-console-email]');
+    const updateEmail = () => {
+      const values = new URLSearchParams(new FormData(form));
+      const rows = [
+        ['Riferimento', values.get('riferimento')],
+        ['Console', '120,00 EUR'],
+        ['Spedizione', '5,50 EUR'],
+        ['Totale con spedizione', '125,50 EUR']
+      ];
+      const notes = (values.get('note') || '').trim().slice(0, 500);
+      if (notes) rows.push(['Note', notes]);
+      link.href = orderEmail(values.get('prodotto'), rows);
+    };
+    form.addEventListener('input', updateEmail);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      updateEmail();
+      location.href = link.href;
+    });
+    updateEmail();
+  });
+
+  document.querySelectorAll('.quick-quote-form:not([data-console-request])').forEach(form => {
     form.addEventListener('submit', event => {
       event.preventDefault();
       const values = new URLSearchParams(new FormData(form));

@@ -296,5 +296,83 @@ window.PRINT_CATALOG = [
     "type": "console",
     "image": "site_images/gallery/stand-game-boy-advance-sp-1.webp",
     "price": 700
+  },
+  {
+    "id": "console-ps2-controller",
+    "name": "Stand PS2 Fat con porta controller",
+    "type": "console",
+    "image": "site_images/console-ambientati/ps2-controller-frontale.png",
+    "price": 1200
+  },
+  {
+    "id": "console-game-gear",
+    "name": "Stand Game Gear",
+    "type": "console",
+    "image": "site_images/console/game-gear-con-console.jpg",
+    "price": 800
+  }
+];
+
+window.GAME_BOY_CATALOG = [
+  {
+    "id": "game-boy-color-squirtle",
+    "name": "Game Boy Color Squirtle",
+    "reference": "ART-123",
+    "image": "site_images/game-boy/squirtle/01.jpeg",
+    "photos": [
+      "site_images/game-boy/squirtle/01.jpeg",
+      "site_images/game-boy/squirtle/02.jpeg",
+      "site_images/game-boy/squirtle/03.jpeg",
+      "site_images/game-boy/squirtle/04.jpeg",
+      "site_images/game-boy/squirtle/05.jpeg"
+    ],
+    "price": 12000,
+    "shipping": 550
+  },
+  {
+    "id": "game-boy-color-suicune",
+    "name": "Game Boy Color Suicune",
+    "reference": "ART-112",
+    "image": "site_images/game-boy/suicune/01.jpg",
+    "photos": [
+      "site_images/game-boy/suicune/01.jpg",
+      "site_images/game-boy/suicune/02.jpg",
+      "site_images/game-boy/suicune/03.jpg",
+      "site_images/game-boy/suicune/04.jpg",
+      "site_images/game-boy/suicune/05.jpg",
+      "site_images/game-boy/suicune/06.jpg"
+    ],
+    "price": 12000,
+    "shipping": 550
+  },
+  {
+    "id": "game-boy-color-charizard",
+    "name": "Game Boy Color Charizard",
+    "reference": "ART-110",
+    "image": "site_images/game-boy/charizard/01.jpg",
+    "photos": [
+      "site_images/game-boy/charizard/01.jpg",
+      "site_images/game-boy/charizard/02.jpg",
+      "site_images/game-boy/charizard/03.jpg",
+      "site_images/game-boy/charizard/04.jpg",
+      "site_images/game-boy/charizard/05.jpg"
+    ],
+    "price": 12000,
+    "shipping": 550
+  },
+  {
+    "id": "game-boy-color-gengar",
+    "name": "Game Boy Color Gengar",
+    "reference": "ART-108",
+    "image": "site_images/game-boy/gengar/01.jpg",
+    "photos": [
+      "site_images/game-boy/gengar/01.jpg",
+      "site_images/game-boy/gengar/02.jpg",
+      "site_images/game-boy/gengar/03.jpg",
+      "site_images/game-boy/gengar/04.jpg",
+      "site_images/game-boy/gengar/05.jpg"
+    ],
+    "price": 12000,
+    "shipping": 550
   }
 ];

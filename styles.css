@@ -469,3 +469,27 @@ button.btn{ font:inherit; font-weight:600; cursor:pointer; }
 .quick-quote-form .quote-multiple:hover {
   color: var(--text);
 }
+
+/* Game Boy catalog */
+.cat-grid-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cat-grid-four .cat-card { aspect-ratio: 4 / 3; }
+.gameboy-category img { object-fit: contain; background: #13151a; filter: brightness(.85); }
+.gameboy-category:hover img { transform: none; filter: brightness(.95); }
+.gameboy-hero { padding-bottom: 24px; }
+.gameboy-hero .lead { margin-top: 18px; max-width: 64ch; }
+.gameboy-specs { display: flex; flex-wrap: wrap; gap: 10px 24px; color: var(--text-dim); font-size: .88rem; }
+.gameboy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.gameboy-card .img-wrap { aspect-ratio: 4 / 5; }
+.gameboy-card .info { padding: 24px; }
+.gameboy-card h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin-bottom: 12px; }
+.gameboy-card .product-facts { margin: 20px 0; }
+.gameboy-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin: 22px 0; }
+.gameboy-price strong { font-size: 1.7rem; }
+.gameboy-price span { color: var(--text-dim); font-size: .88rem; }
+.gameboy-card .quote-submit { text-align: center; }
+@media (min-width: 901px) { .nav ul { gap: 16px; } }
+@media (max-width: 640px) {
+  .cat-grid-four, .gameboy-grid { grid-template-columns: 1fr; }
+  .gameboy-specs { flex-direction: column; gap: 8px; }
+  .gameboy-card .info { padding: 20px; }
+}
