@@ -294,7 +294,7 @@ window.PRINT_CATALOG = [
     "id": "console-advance-sp-colore",
     "name": "Stand Game Boy Advance SP con scritta blu",
     "type": "console",
-    "image": "site_images/gallery/stand-game-boy-advance-sp-1.webp",
+    "image": "site_images/console-ambientati/advance-sp-lugia-blu-v1.png",
     "price": 700
   },
   {
