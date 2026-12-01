@@ -9,7 +9,8 @@
   } catch (error) {
     /* No persistent exclusion can be claimed when storage is unavailable. */
   }
-  window["ga-disable-" + measurementId] = excluded;
+  /* The owner's opt-out and the visitor's consent are separate choices. */
+  window["ga-disable-" + measurementId] = true;
   window.P4MAnalyticsPreferences = {
     isExcluded: function () { return excluded; },
     setExcluded: function (value) {
@@ -17,7 +18,9 @@
         if (value) window.localStorage.setItem(key, "1");
         else window.localStorage.removeItem(key);
         excluded = !!value;
-        window["ga-disable-" + measurementId] = excluded;
+        window["ga-disable-" + measurementId] = excluded ||
+          !(window.P4MCookieConsent && window.P4MCookieConsent.isAllowed());
+        window.dispatchEvent(new Event("p4m-owner-preference"));
         return true;
       } catch (error) {
         return false;

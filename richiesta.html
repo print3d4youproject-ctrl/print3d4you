@@ -1,29 +1,23 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-analytics="G-C6DGYZ65X0">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com https://tally.so; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; frame-src https://tally.so; base-uri 'none'; object-src 'none'; form-action 'self' mailto: https://tally.so">
+
+<link rel="stylesheet" href="privacy-ui.css?v=20261201">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Invia il tuo file 3D e richiedi un preventivo gratuito per la stampa 3D.">
 <title>Richiedi una stampa 3D | Print3D4You</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261123-gameboy">
+<link rel="stylesheet" href="site_fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=20261201-security">
 
 
 
 
-<script src="analytics-preferences.js?v=20261201"></script>
-<script>
-window.TRACKING_CONFIG = { measurementId: "G-C6DGYZ65X0" };
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-C6DGYZ65X0"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "G-C6DGYZ65X0");
-</script>
-<script src="tracking.js" defer></script><script src="catalogo.js?v=20261201-lugia" defer></script>
+<script src="analytics-preferences.js?v=20261201-consent"></script>
+
+<script src="tracking.js?v=20261201-consent" defer></script><script src="catalogo.js?v=20261201-lugia" defer></script>
 <script src="site.js?v=20261123-richieste" defer></script>
 
 </head>
@@ -62,7 +56,8 @@ gtag("config", "G-C6DGYZ65X0");
     <div id="custom-request-form">
     <p class="form-help">File accettati: STL, OBJ e 3MF, fino a 10 MB. Per file più grandi puoi inserire un link condivisibile nella descrizione. Non sai quale materiale usare? Scrivi “Consigliatemi voi”.</p>
     <div class="form-card">
-      <iframe
+      <div class="external-form-intro"><p>Il modulo è fornito da Tally. Caricalo per inviare la richiesta e gli eventuali file: il browser si collegherà al servizio esterno. Puoi usarlo anche se rifiuti le statistiche.</p><button class="btn btn-primary" type="button" id="load-request-form">Carica il modulo di richiesta</button></div>
+      <iframe hidden referrerpolicy="no-referrer"
         data-tally-src="https://tally.so/embed/ZjYary?hideTitle=1&dynamicHeight=1&alignLeft=1"
         loading="eager"
         width="100%"
@@ -87,7 +82,7 @@ gtag("config", "G-C6DGYZ65X0");
   </div>
 </main>
 
-<script async src="https://tally.so/widgets/embed.js"></script>
+<script src="forms.js?v=20261201" defer></script>
 
 <footer class="site">
   <div class="wrap">

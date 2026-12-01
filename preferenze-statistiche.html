@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com https://tally.so; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; frame-src https://tally.so; base-uri 'none'; object-src 'none'; form-action 'self' mailto: https://tally.so">
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Le tue visite nelle statistiche | DAMA Lab</title>
-  <script src="analytics-preferences.js?v=20261201"></script>
+  <script src="analytics-preferences.js?v=20261201-consent"></script>
   <style>
     :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0b0e13;color:#eef0f7}
     body{margin:0;padding:40px 20px;line-height:1.6}main{max-width:640px;margin:auto;padding:28px;border:1px solid #293144;border-radius:20px;background:#121722}
@@ -20,30 +23,12 @@
   <p id="status" role="status" aria-live="polite"></p>
   <div class="actions">
     <button id="exclude" type="button">Escludi le mie visite</button>
-    <button id="include" class="secondary" type="button">Riattiva il conteggio</button>
+    <button id="include" class="secondary" type="button">Disattiva esclusione personale</button>
   </div>
-  <p>La scelta vale solo per questo browser e questo dispositivo. Ripetila sul telefono, sugli altri browser e sull’eventuale versione senza www del sito. Cancellando i dati del sito dovrai impostarla di nuovo. Le visite già registrate rimangono nei report.</p>
+  <p>La scelta vale solo per questo browser e questo dispositivo. Ripetila sul telefono, sugli altri browser e sull’eventuale versione senza www del sito. Cancellando i dati del sito dovrai impostarla di nuovo. Le visite già registrate rimangono nei report. Disattivando l’esclusione personale, Analytics resta soggetto alla scelta sui cookie del sito.</p>
   <p><a href="index.html">Vai al sito</a></p>
   <noscript><p>Attiva JavaScript per salvare questa preferenza.</p></noscript>
 </main>
-<script>
-(function () {
-  var prefs = window.P4MAnalyticsPreferences;
-  var status = document.getElementById("status");
-  function show() {
-    status.textContent = prefs.isExcluded()
-      ? "Le tue visite da questo browser sono escluse da Google Analytics."
-      : "Il conteggio delle visite da questo browser è attivo.";
-  }
-  function save(excluded) {
-    if (prefs.setExcluded(excluded)) show();
-    else status.textContent = "Impossibile salvare la scelta: consenti l’archiviazione dei dati del sito in questo browser e riprova.";
-  }
-  document.getElementById("exclude").addEventListener("click", function () { save(true); });
-  document.getElementById("include").addEventListener("click", function () { save(false); });
-  if (window.location.hash === "#escludi") save(true);
-  else show();
-})();
-</script>
+<script src="statistics-preferences-page.js?v=20261201" defer></script>
 </body>
 </html>

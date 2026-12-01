@@ -1,138 +1,164 @@
-/* Print3D4You tracking and attribution helper */
+/* Basic consent: Google is never loaded before a positive choice. */
 (function () {
-  var STORAGE_KEY = "p4m_attribution";
-  var ATTR_KEYS = [
-    "utm_source",
-    "utm_medium",
-    "utm_campaign",
-    "utm_term",
-    "utm_content",
-    "gclid",
-    "fbclid"
-  ];
-
-  function readConfig() {
-    if (!window.TRACKING_CONFIG) return {};
-    return window.TRACKING_CONFIG;
-  }
-
-  function parseParams(search) {
-    var params = new URLSearchParams(search || window.location.search);
-    var out = {};
-    ATTR_KEYS.forEach(function (key) {
-      var value = params.get(key);
-      if (value) out[key] = value;
-    });
-    return out;
-  }
-
-  function readStoredAttribution() {
+  'use strict';
+  var KEY = 'p4m_cookie_consent';
+  var VERSION = 1;
+  var LIFETIME = 180 * 24 * 60 * 60 * 1000;
+  var measurementId = document.documentElement.getAttribute('data-analytics') || '';
+  var state = readChoice();
+  var started = false;
+  var banner, dialog, toggle, notice, previousFocus;
+  function readChoice() {
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
-    } catch (err) {
-      return {};
-    }
+      var value = JSON.parse(localStorage.getItem(KEY));
+      if (value && value.version === VERSION && typeof value.analytics === 'boolean' &&
+          Number.isFinite(value.savedAt) && value.savedAt <= Date.now() &&
+          Date.now() - value.savedAt < LIFETIME) return value;
+    } catch (error) { /* Default: no consent. */ }
+    return null;
   }
-
-  function saveStoredAttribution(data) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch (err) {
-      /* no-op if storage is unavailable */
-    }
+  function ownerExcluded() {
+    return !!(window.P4MAnalyticsPreferences && window.P4MAnalyticsPreferences.isExcluded());
   }
-
-  function mergeAttribution(stored, current) {
-    var merged = Object.assign({}, stored);
-    Object.keys(current).forEach(function (key) {
-      if (!merged[key]) merged[key] = current[key];
-      merged["last_" + key] = current[key];
-    });
-    return merged;
-  }
-
-  function appendParamsToUrl(url, params) {
-    var u = new URL(url, window.location.href);
-    Object.keys(params).forEach(function (key) {
-      if (params[key] && !u.searchParams.get(key)) {
-        u.searchParams.set(key, params[key]);
+  function allowed() { return !!(state && state.analytics && !ownerExcluded()); }
+  function setDisabled() { window['ga-disable-G-C6DGYZ65X0'] = !allowed(); }
+  function clearAnalyticsCookies() {
+    document.cookie.split(';').forEach(function (part) {
+      var name = part.split('=')[0].trim();
+      if (!/^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(name)) return;
+      var expiry = '=; Max-Age=0; Path=/; SameSite=Lax';
+      document.cookie = name + expiry;
+      var host = location.hostname;
+      if (host !== 'localhost' && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+        var pieces = host.split('.');
+        for (var i = 0; i < pieces.length - 1; i++) {
+          var domain = pieces.slice(i).join('.');
+          document.cookie = name + expiry + '; Domain=' + domain;
+          document.cookie = name + expiry + '; Domain=.' + domain;
+        }
       }
     });
-    /* Always return full URL so iframe/embed (e.g. tally.so) is not loaded from our domain. */
-    return u.href;
+    try { localStorage.removeItem('p4m_attribution'); } catch (error) { /* Storage blocked. */ }
   }
-
-  function isValidMeasurementId(id) {
-    return typeof id === "string" && /^G-[A-Z0-9]+$/i.test(id);
+  function safeReferrer() {
+    try { var ref = new URL(document.referrer); return ref.origin + ref.pathname; }
+    catch (error) { return ''; }
   }
-
-  function setupGA4(measurementId) {
+  function safePageLocation() {
+    var page = new URL(location.origin + location.pathname);
+    var incoming = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (name) {
+      var value = incoming.get(name);
+      if (value && /^[a-zA-Z0-9_-]{1,100}$/.test(value)) page.searchParams.set(name, value);
+    });
+    return page.href;
+  }
+  function send(name, params) {
+    if (allowed() && started && typeof window.gtag === 'function') window.gtag('event', name, params);
+  }
+  function startAnalytics() {
+    setDisabled();
+    if (started || !allowed() || !/^G-[A-Z0-9]+$/.test(measurementId)) return;
+    started = true;
     window.dataLayer = window.dataLayer || [];
-    window.gtag =
-      window.gtag ||
-      function () {
-        window.dataLayer.push(arguments);
-      };
-
-    window.gtag("js", new Date());
-    window.gtag("config", measurementId, { send_page_view: true });
-  }
-
-  function loadGA4Script(measurementId) {
-    var script = document.createElement("script");
-    script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId, {
+      send_page_view: false, cookie_expires: 15552000,
+      cookie_flags: 'SameSite=Lax;Secure',
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: safePageLocation(),
+      page_referrer: safeReferrer()
+    });
+    var script = document.createElement('script');
+    script.id = 'p4m-google-tag'; script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
     document.head.appendChild(script);
+    send('page_view', {});
+    var path = location.pathname.toLowerCase();
+    if (path === '/' || path.endsWith('/index.html')) send('funnel_step', { step_name: 'home_view' });
+    if (path.endsWith('/richiesta.html')) send('funnel_step', { step_name: 'request_form_view' });
+    if (path.endsWith('/grazie.html')) send('funnel_step', { step_name: 'thank_you_view' });
   }
-
-  function sendEvent(name, params) {
-    if (typeof window.gtag !== "function") return;
-    window.gtag("event", name, params || {});
+  function choose(value) {
+    state = { version: VERSION, analytics: !!value, savedAt: Date.now() };
+    var persistent = true;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (error) { persistent = false; }
+    setDisabled();
+    if (!value) clearAnalyticsCookies();
+    if (banner) banner.hidden = true;
+    if (dialog && dialog.open) dialog.close();
+    if (notice) notice.textContent = persistent ? 'Preferenze salvate.' : 'Scelta applicata a questa pagina. Il browser non permette di salvarla per le visite successive.';
+    if (!value && started) {
+      location.reload();
+      return;
+    }
+    startAnalytics();
   }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    var cfg = readConfig();
-    var measurementId = cfg.measurementId || "";
-    var currentAttr = parseParams();
-    var storedAttr = readStoredAttribution();
-    var attribution = mergeAttribution(storedAttr, currentAttr);
-
-    saveStoredAttribution(attribution);
-
-    if (typeof window.gtag !== "function") {
-      if (isValidMeasurementId(measurementId)) {
-        loadGA4Script(measurementId);
-        setupGA4(measurementId);
-      }
-    }
-
-    var path = window.location.pathname.toLowerCase();
-
-    if (path.endsWith("/index.html") || path === "/" || path === "") {
-      var cta = document.querySelector('.button[href="richiesta.html"]');
-      if (cta) {
-        cta.addEventListener("click", function () {
-          cta.setAttribute("href", appendParamsToUrl("richiesta.html", attribution));
-          sendEvent("select_content", {
-            content_type: "cta_button",
-            content_id: "richiedi_una_stampa",
-            funnel_step: "home_to_request"
-          });
-        });
-      }
-      sendEvent("funnel_step", { step_name: "home_view" });
-    }
-
-    if (path.endsWith("/richiesta.html")) {
-      /* Non modifichiamo l'URL dell'iframe Tally: evita 404 e problemi con embed.
-         Gli UTM restano nell'indirizzo della pagina (link dalla home). */
-      sendEvent("funnel_step", { step_name: "request_form_view" });
-    }
-
-    if (path.endsWith("/grazie.html")) {
-      sendEvent("generate_lead", Object.assign({ funnel_step: "lead_completed" }, attribution));
-      sendEvent("funnel_step", { step_name: "thank_you_view" });
-    }
+  function openPreferences() {
+    if (!dialog) return;
+    previousFocus = document.activeElement;
+    toggle.checked = !!(state && state.analytics);
+    dialog.showModal();
+  }
+  window.P4MCookieConsent = { isAllowed: allowed, choose: choose, open: openPreferences };
+  setDisabled();
+  if (!allowed()) clearAnalyticsCookies();
+  window.addEventListener('storage', function (event) {
+    if (event.key === KEY || event.key === 'p4m_analytics_excluded' || event.key === null) location.reload();
   });
+  window.addEventListener('p4m-owner-preference', function () {
+    setDisabled();
+    if (ownerExcluded()) clearAnalyticsCookies();
+    else startAnalytics();
+  });
+  function button(label, action, className) {
+    var element = document.createElement('button');
+    element.type = 'button'; element.className = className || 'cookie-button';
+    element.textContent = label; element.addEventListener('click', action);
+    return element;
+  }
+  function init() {
+    var footer = document.querySelector('footer .wrap') || document.body;
+    var links = document.createElement('div'); links.className = 'cookie-footer';
+    var policy = document.createElement('a'); policy.href = 'cookie.html'; policy.textContent = 'Cookie e statistiche';
+    links.append(policy, button('Preferenze cookie', openPreferences, 'cookie-link'));
+    footer.appendChild(links);
+    notice = document.createElement('p'); notice.className = 'cookie-status';
+    notice.setAttribute('role', 'status'); document.body.appendChild(notice);
+    banner = document.createElement('section'); banner.className = 'cookie-banner';
+    banner.setAttribute('aria-label', 'Scelta dei cookie'); banner.hidden = !!state;
+    var heading = document.createElement('h2'); heading.textContent = 'Le statistiche le scegli tu';
+    var copy = document.createElement('p'); copy.textContent = 'Con il tuo consenso usiamo Google Analytics per capire come viene visitato il sito. Puoi rifiutare e continuare a navigare normalmente. Puoi cambiare scelta dal footer.';
+    var actions = document.createElement('div'); actions.className = 'cookie-actions';
+    actions.append(button('Accetta statistiche', function () { choose(true); }),
+      button('Rifiuta', function () { choose(false); }),
+      button('Preferenze', openPreferences, 'cookie-button cookie-secondary'));
+    var details = document.createElement('a'); details.href = 'cookie.html'; details.textContent = 'Leggi come usiamo cookie e statistiche';
+    banner.append(heading, copy, actions, details); document.body.appendChild(banner);
+    dialog = document.createElement('dialog'); dialog.className = 'cookie-dialog';
+    dialog.setAttribute('aria-labelledby', 'cookie-preferences-title');
+    var title = document.createElement('h2'); title.id = 'cookie-preferences-title'; title.textContent = 'Preferenze cookie';
+    var technical = document.createElement('p'); technical.textContent = 'Preferenze necessarie: ricordiamo la tua scelta e l’eventuale esclusione personale dalle statistiche in questo browser.';
+    var label = document.createElement('label'); label.className = 'cookie-option';
+    toggle = document.createElement('input'); toggle.type = 'checkbox';
+    label.append(toggle, document.createTextNode('Consento le statistiche Google Analytics'));
+    var explanation = document.createElement('p'); explanation.textContent = 'Facoltative. Google Analytics viene caricato soltanto se accetti. Non abilitiamo funzioni pubblicitarie. Il rifiuto non blocca catalogo e richieste.';
+    var controls = document.createElement('div'); controls.className = 'cookie-actions';
+    controls.append(button('Salva preferenze', function () { choose(toggle.checked); }),
+      button('Rifiuta statistiche', function () { choose(false); }),
+      button('Chiudi', function () { dialog.close(); }, 'cookie-button cookie-secondary'));
+    dialog.append(title, technical, label, explanation, controls);
+    dialog.addEventListener('close', function () { if (previousFocus && previousFocus.isConnected) previousFocus.focus(); });
+    document.body.appendChild(dialog);
+    startAnalytics();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
