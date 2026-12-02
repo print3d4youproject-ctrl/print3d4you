@@ -342,7 +342,9 @@
     const rows = [];
     if (variant) rows.push(['Versione', variant]);
     if (validQuantity) {
-      rows.push(['Quantità', String(quantity)]);
+      // Order: what you pick, what it costs, then the totals.
+      if (unit) rows.push(['Prezzo unitario', money(unit.price)]);
+      rows.push(['Quantità', String(quantity)], ['Spedizione', shippingLabel(quantity)]);
       if (unit) {
         const totals = totalsFor([{ product: unit, quantity }]);
         if (totals.rate) rows.push(['Sconto ' + totals.rate + '%', '−' + money(totals.discount)]);
@@ -350,7 +352,6 @@
         const shipping = shippingFor(quantity);
         if (shipping !== null) rows.push(['Totale con spedizione', money(totals.net + shipping)]);
       }
-      rows.push(['Spedizione', shippingLabel(quantity)]);
     }
     const notes = (params.get('note') || '').trim().slice(0, 500);
     if (notes) rows.push(['Note', notes]);
@@ -371,12 +372,13 @@
     const link = form.querySelector('[data-console-email]');
     const updateEmail = () => {
       const values = new URLSearchParams(new FormData(form));
-      const rows = [
-        ['Riferimento', values.get('riferimento')],
-        ['Console', '120,00 EUR'],
-        ['Spedizione', '5,50 EUR'],
-        ['Totale con spedizione', '125,50 EUR']
-      ];
+      const rows = [['Riferimento', values.get('riferimento')]];
+      // Prices come from catalogo.js so the email always matches the page data.
+      const gameBoy = gameBoys.find(item => item.reference === values.get('riferimento') || item.name === values.get('prodotto'));
+      if (gameBoy && Number.isInteger(gameBoy.price)) {
+        rows.push(['Console', money(gameBoy.price)]);
+        if (Number.isInteger(gameBoy.shipping)) rows.push(['Spedizione', money(gameBoy.shipping)], ['Totale con spedizione', money(gameBoy.price + gameBoy.shipping)]);
+      }
       const notes = (values.get('note') || '').trim().slice(0, 500);
       if (notes) rows.push(['Note', notes]);
       link.href = orderEmail(values.get('prodotto'), rows);
