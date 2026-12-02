@@ -22,11 +22,11 @@
   const gameBoys = Array.isArray(window.GAME_BOY_CATALOG) ? window.GAME_BOY_CATALOG : [];
   // Home console showcase: use the refreshed ambient product photos only.
   const consoleNintendoImages = [
-    'game-boy-con-console.png',
-    'game-boy-pocket-con-console.png',
-    'game-boy-color-con-console.png',
-    'game-boy-advance-con-console.png',
-    'game-boy-advance-sp-con-console.png'
+    'game-boy-con-console.webp',
+    'game-boy-pocket-con-console.webp',
+    'game-boy-color-con-console.webp',
+    'game-boy-advance-con-console.webp',
+    'game-boy-advance-sp-con-console.webp'
   ].map(name => new URL(`site_images/console-ambientati/${name}`, location.href).href);
   const randomImageIndex = (images, previous) => {
     if (images.length < 2 || previous < 0 || previous >= images.length) return Math.floor(Math.random() * images.length);
@@ -36,7 +36,7 @@
   const hero = document.querySelector('[data-hero-slideshow]');
   if (hero) {
     const groups = [
-      { images: ['site_images/quadro_inter_1.jpg','site_images/quadro_milan_1.jpg','site_images/quadro_juve_1.jpg','site_images/quadro_napoli_1.jpg'], text: 'La squadra del cuore, in rilievo.', link: 'quadri.html', label: 'Scopri i quadri →', alt: 'Quadro con logo di squadra in rilievo', index: 0 },
+      { images: ['site_images/quadro_inter_1.webp','site_images/quadro_milan_1.webp','site_images/quadro_juve_1.webp','site_images/quadro_napoli_1.webp'], text: 'La squadra del cuore, in rilievo.', link: 'quadri.html', label: 'Scopri i quadri →', alt: 'Quadro con logo di squadra in rilievo', index: 0 },
       { images: [...new Set(catalog.filter(p => p.type === 'giochi').map(p => p.image))], text: 'I tuoi titoli preferiti, in primo piano.', link: 'espositori-giochi.html', label: 'Scopri gli espositori giochi →', alt: 'Espositore per videogiochi', index: -1 },
       { images: consoleNintendoImages, text: 'Una vetrina per la tua collezione Nintendo.', link: 'espositori-console.html', label: 'Scopri gli stand console →', alt: 'Console Nintendo esposta sul proprio supporto', index: -1 },
       { images: gameBoys.map(product => product.image), text: 'Il Game Boy di sempre, con il tuo carattere.', link: 'game-boy.html', label: 'Scopri i Game Boy personalizzati →', alt: 'Game Boy Color personalizzato e revisionato', index: -1 }
@@ -210,7 +210,7 @@
     let paused = reducedMotion.matches;
     const slideshows = categoryCards.map(card => {
       const first = card.querySelector('img');
-      const paintings = ['site_images/quadro_inter_1.jpg', 'site_images/quadro_milan_1.jpg', 'site_images/quadro_juve_1.jpg', 'site_images/quadro_napoli_1.jpg'];
+      const paintings = ['site_images/quadro_inter_1.webp', 'site_images/quadro_milan_1.webp', 'site_images/quadro_juve_1.webp', 'site_images/quadro_napoli_1.webp'];
       const sources = card.dataset.categorySlideshow === 'quadri' ? paintings.map(src => new URL(src, location.href).href) : card.dataset.categorySlideshow === 'console' ? consoleNintendoImages : [first.src, ...catalog.filter(product => product.type === card.dataset.categorySlideshow && !product.imageNote).map(product => new URL(product.image, location.href).href)];
       const images = [...new Set(sources)];
       const second = first.cloneNode(); second.alt = ''; second.setAttribute('aria-hidden', 'true');
@@ -274,7 +274,10 @@
     const amounts = new Map();
     catalog.forEach(product => {
       const row = document.createElement('article'); row.className = 'set-product'; row.dataset.type = product.type;
-      const image = document.createElement('img'); image.src = product.image; image.alt = ''; image.width = 88; image.height = 88; image.loading = 'lazy';
+      const image = document.createElement('img'); image.alt = ''; image.width = 88; image.height = 88; image.loading = 'lazy';
+      // Light thumbnail made for this list; fall back to the full photo if it is missing.
+      image.addEventListener('error', () => { if (!image.src.endsWith(product.image)) image.src = product.image; }, { once: true });
+      image.src = 'site_images/miniature/' + product.id + '.webp';
       const info = document.createElement('div');
       const title = document.createElement('h3'); title.textContent = product.name;
       const price = document.createElement('p'); price.textContent = Number.isInteger(product.price) ? money(product.price) + ' / pezzo · PLA' : 'Prezzo da definire · PLA';

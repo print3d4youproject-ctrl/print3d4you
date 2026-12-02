@@ -10,7 +10,7 @@ window.PRINT_CATALOG = [
     "id": "giochi-2",
     "name": "Espositore PS1 Platinum",
     "type": "giochi",
-    "image": "site_images/giochi-ambientati/ps1-platinum-corretta.png",
+    "image": "site_images/giochi-ambientati/ps1-platinum-corretta.webp",
     "price": 500
   },
   {
@@ -192,35 +192,35 @@ window.PRINT_CATALOG = [
     "id": "console-5",
     "name": "Stand Game Boy",
     "type": "console",
-    "image": "site_images/console-ambientati/game-boy-con-console.png",
+    "image": "site_images/console-ambientati/game-boy-con-console.webp",
     "price": 600
   },
   {
     "id": "console-6",
     "name": "Stand Game Boy Pocket",
     "type": "console",
-    "image": "site_images/console-ambientati/game-boy-pocket-con-console.png",
+    "image": "site_images/console-ambientati/game-boy-pocket-con-console.webp",
     "price": 600
   },
   {
     "id": "console-7",
     "name": "Stand Game Boy Color",
     "type": "console",
-    "image": "site_images/console-ambientati/game-boy-color-con-console.png",
+    "image": "site_images/console-ambientati/game-boy-color-con-console.webp",
     "price": 600
   },
   {
     "id": "console-8",
     "name": "Stand Game Boy Advance",
     "type": "console",
-    "image": "site_images/console-ambientati/game-boy-advance-con-console.png",
+    "image": "site_images/console-ambientati/game-boy-advance-con-console.webp",
     "price": 600
   },
   {
     "id": "console-9",
     "name": "Stand Game Boy Advance SP",
     "type": "console",
-    "image": "site_images/console-ambientati/game-boy-advance-sp-con-console.png",
+    "image": "site_images/console-ambientati/game-boy-advance-sp-con-console.webp",
     "price": 600
   },
   {
@@ -273,14 +273,14 @@ window.PRINT_CATALOG = [
     "id": "console-ps1-controller",
     "name": "Stand PlayStation 1 con porta controller",
     "type": "console",
-    "image": "site_images/console-ambientati/ps1-con-console-1.png",
+    "image": "site_images/console-ambientati/ps1-con-console-1.webp",
     "price": 1200
   },
   {
     "id": "console-color-colore",
     "name": "Stand Game Boy Color con scritta colorata",
     "type": "console",
-    "image": "site_images/gallery/stand-game-boy-color-principale.png",
+    "image": "site_images/gallery/stand-game-boy-color-principale.webp",
     "price": 700
   },
   {
@@ -294,21 +294,21 @@ window.PRINT_CATALOG = [
     "id": "console-advance-sp-colore",
     "name": "Stand Game Boy Advance SP con scritta blu",
     "type": "console",
-    "image": "site_images/console-ambientati/advance-sp-lugia-blu-v1.png",
+    "image": "site_images/console-ambientati/advance-sp-lugia-blu-v1.webp",
     "price": 700
   },
   {
     "id": "console-ps2-controller",
     "name": "Stand PS2 Fat con porta controller",
     "type": "console",
-    "image": "site_images/console-ambientati/ps2-controller-frontale.png",
+    "image": "site_images/console-ambientati/ps2-controller-frontale.webp",
     "price": 1200
   },
   {
     "id": "console-game-gear",
     "name": "Stand Game Gear",
     "type": "console",
-    "image": "site_images/console/game-gear-con-console.jpg",
+    "image": "site_images/console/game-gear-con-console.webp",
     "price": 800
   }
 ];
@@ -318,13 +318,13 @@ window.GAME_BOY_CATALOG = [
     "id": "game-boy-color-squirtle",
     "name": "Game Boy Color Squirtle",
     "reference": "ART-123",
-    "image": "site_images/game-boy/squirtle/01.jpeg",
+    "image": "site_images/game-boy/squirtle/01.webp",
     "photos": [
-      "site_images/game-boy/squirtle/01.jpeg",
-      "site_images/game-boy/squirtle/02.jpeg",
-      "site_images/game-boy/squirtle/03.jpeg",
-      "site_images/game-boy/squirtle/04.jpeg",
-      "site_images/game-boy/squirtle/05.jpeg"
+      "site_images/game-boy/squirtle/01.webp",
+      "site_images/game-boy/squirtle/02.webp",
+      "site_images/game-boy/squirtle/03.webp",
+      "site_images/game-boy/squirtle/04.webp",
+      "site_images/game-boy/squirtle/05.webp"
     ],
     "price": 12000,
     "shipping": 550
@@ -333,14 +333,14 @@ window.GAME_BOY_CATALOG = [
     "id": "game-boy-color-suicune",
     "name": "Game Boy Color Suicune",
     "reference": "ART-112",
-    "image": "site_images/game-boy/suicune/01.jpg",
+    "image": "site_images/game-boy/suicune/01.webp",
     "photos": [
-      "site_images/game-boy/suicune/01.jpg",
-      "site_images/game-boy/suicune/02.jpg",
-      "site_images/game-boy/suicune/03.jpg",
-      "site_images/game-boy/suicune/04.jpg",
-      "site_images/game-boy/suicune/05.jpg",
-      "site_images/game-boy/suicune/06.jpg"
+      "site_images/game-boy/suicune/01.webp",
+      "site_images/game-boy/suicune/02.webp",
+      "site_images/game-boy/suicune/03.webp",
+      "site_images/game-boy/suicune/04.webp",
+      "site_images/game-boy/suicune/05.webp",
+      "site_images/game-boy/suicune/06.webp"
     ],
     "price": 12000,
     "shipping": 550
@@ -349,13 +349,13 @@ window.GAME_BOY_CATALOG = [
     "id": "game-boy-color-charizard",
     "name": "Game Boy Color Charizard",
     "reference": "ART-110",
-    "image": "site_images/game-boy/charizard/01.jpg",
+    "image": "site_images/game-boy/charizard/01.webp",
     "photos": [
-      "site_images/game-boy/charizard/01.jpg",
-      "site_images/game-boy/charizard/02.jpg",
-      "site_images/game-boy/charizard/03.jpg",
-      "site_images/game-boy/charizard/04.jpg",
-      "site_images/game-boy/charizard/05.jpg"
+      "site_images/game-boy/charizard/01.webp",
+      "site_images/game-boy/charizard/02.webp",
+      "site_images/game-boy/charizard/03.webp",
+      "site_images/game-boy/charizard/04.webp",
+      "site_images/game-boy/charizard/05.webp"
     ],
     "price": 12000,
     "shipping": 550
@@ -364,13 +364,13 @@ window.GAME_BOY_CATALOG = [
     "id": "game-boy-color-gengar",
     "name": "Game Boy Color Gengar",
     "reference": "ART-108",
-    "image": "site_images/game-boy/gengar/01.jpg",
+    "image": "site_images/game-boy/gengar/01.webp",
     "photos": [
-      "site_images/game-boy/gengar/01.jpg",
-      "site_images/game-boy/gengar/02.jpg",
-      "site_images/game-boy/gengar/03.jpg",
-      "site_images/game-boy/gengar/04.jpg",
-      "site_images/game-boy/gengar/05.jpg"
+      "site_images/game-boy/gengar/01.webp",
+      "site_images/game-boy/gengar/02.webp",
+      "site_images/game-boy/gengar/03.webp",
+      "site_images/game-boy/gengar/04.webp",
+      "site_images/game-boy/gengar/05.webp"
     ],
     "price": 12000,
     "shipping": 550

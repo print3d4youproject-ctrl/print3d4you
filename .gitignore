@@ -1,0 +1,31 @@
+# Tutto ciò che è nel repository viene pubblicato da GitHub Pages.
+# Qui elenchiamo ciò che deve restare solo sul PC.
+
+# Note e documentazione interna
+CLAUDE.md
+SICUREZZA-TECNICA.txt
+REVISIONE.md
+FOTO_CATALOGO.md
+foto-manifest.json
+site_images/**/*.md
+
+# File del PC non legati al sito
+asus-uninstall.log
+duplicati-C-D.csv
+disk-largest-files.json
+
+# Materiale di lavoro e copie
+tmp/
+Foto catalogo/
+Instagram/
+Proposte logo/
+Anteprima schede e preventivi/
+
+# Strumenti e sistema
+.claude/
+.vscode/
+node_modules/
+__pycache__/
+Thumbs.db
+desktop.ini
+.DS_Store
