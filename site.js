@@ -1,5 +1,32 @@
 /* Shared progressive enhancements. No customer data is stored here. */
 (() => {
+  // Background "layers": faint print-layer lines revealed by a warm light that follows the pointer
+  {
+    const layers = document.createElement('div');
+    layers.className = 'bg-layers';
+    layers.setAttribute('aria-hidden', 'true');
+    document.body.prepend(layers);
+    const style = document.documentElement.style;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let targetX = innerWidth * 0.7, targetY = innerHeight * 0.3, x = targetX, y = targetY, frame = 0;
+    const draw = () => {
+      const k = still.matches ? 1 : 0.14; // eased follow; instant when motion is reduced
+      x += (targetX - x) * k; y += (targetY - y) * k;
+      style.setProperty('--lx', x.toFixed(1) + 'px');
+      style.setProperty('--ly', y.toFixed(1) + 'px');
+      frame = Math.abs(targetX - x) + Math.abs(targetY - y) > 0.5 ? requestAnimationFrame(draw) : 0; // idle when still
+    };
+    const follow = event => { targetX = event.clientX; targetY = event.clientY; if (!frame) frame = requestAnimationFrame(draw); };
+    addEventListener('pointermove', follow, { passive: true });
+    addEventListener('pointerdown', follow, { passive: true });
+    let scrollFrame = 0;
+    addEventListener('scroll', () => {
+      if (still.matches || scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => { style.setProperty('--ls', (scrollY * -0.3).toFixed(1) + 'px'); scrollFrame = 0; });
+    }, { passive: true });
+    draw();
+  }
+
   const toggle = document.querySelector('.nav-toggle');
   const menu = document.querySelector('#main-menu');
   if (toggle && menu) {
