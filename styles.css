@@ -535,3 +535,17 @@ button.btn{ font:inherit; font-weight:600; cursor:pointer; }
 .stage-price{ display:block; font:600 1.15rem 'Space Grotesk',sans-serif; color:var(--text); }
 .stage-link{ font-size:.85rem; color:var(--accent-text); text-underline-offset:4px; }
 @media(max-width:640px){ .stage-canvas{ aspect-ratio:1/1; } .stage-panel{ padding:16px; } }
+
+/* Espositori giochi: pulsanti Foto / 3D (schede-3d.js) */
+.card-media{ position:relative; }
+.card-media>a.img-wrap{ display:block; cursor:zoom-in; }
+.view-switch{ position:absolute; top:10px; left:10px; z-index:3; display:flex; padding:3px; gap:2px; border-radius:999px;
+  background:rgba(5,5,5,.72); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+.view-switch button{ font:600 .75rem 'Inter',sans-serif; color:#d0d0d3; background:transparent; border:0; border-radius:999px; padding:5px 12px; min-height:30px; cursor:pointer; transition:background .2s,color .2s; }
+.view-switch button:hover{ color:#fff; }
+.view-switch button[aria-pressed="true"]{ background:var(--accent); color:#fff; }
+.view-switch button:focus-visible{ outline:2px solid var(--accent-text); outline-offset:2px; }
+.card-3d{ position:absolute; inset:0; z-index:2; cursor:grab; background:radial-gradient(110% 85% at 50% 35%,#0d1426 0%,#060709 60%,#050505 100%); }
+.card-3d:active{ cursor:grabbing; }
+.card-3d canvas{ position:absolute; inset:0; width:100% !important; height:100% !important; display:block; outline:none; }
+.product-card.is-3d .carousel-prev,.product-card.is-3d .carousel-next,.product-card.is-3d .carousel-count{ visibility:hidden; }
