@@ -1,12 +1,61 @@
-(function () {
-  "use strict";
-  var button = document.getElementById("load-flexi-builder");
-  var frame = document.querySelector("iframe[data-flexi-src]");
+// Scelta in testa (Componi / Già pronti): diventa due schede che mostrano un pannello alla volta.
+// Senza JavaScript restano due link alle sezioni, tutte visibili.
+(() => {
+  'use strict';
+  const tabs = [...document.querySelectorAll('[data-flexi-tabs] [data-panel]')];
+  const panels = tabs.map(tab => document.getElementById(tab.dataset.panel));
+  if (tabs.length < 2 || panels.includes(null)) return;
+  tabs[0].parentElement.setAttribute('role', 'tablist');
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[i].id);
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', tab.id);
+  });
+  const select = i => {
+    tabs.forEach((tab, k) => {
+      tab.setAttribute('aria-selected', String(k === i));
+      tab.tabIndex = k === i ? 0 : -1;
+      panels[k].hidden = k !== i;
+    });
+    document.dispatchEvent(new Event('flexi-panel')); // the request bar below follows the open panel
+  };
+  const target = () => location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  const panelOf = el => el ? panels.findIndex(panel => panel.contains(el)) : -1;
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', event => {
+      event.preventDefault();
+      select(i);
+      history.replaceState(null, '', tab.getAttribute('href'));
+      if (panels[i].getBoundingClientRect().top > innerHeight * 0.75) panels[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    tab.addEventListener('keydown', event => {
+      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      event.preventDefault();
+      const next = (i + step + tabs.length) % tabs.length;
+      select(next); tabs[next].focus();
+    });
+  });
+  // links to a section inside the other panel (e.g. the "Vai alla richiesta" bar, the home banner) open that panel
+  window.addEventListener('hashchange', () => { const el = target(), i = panelOf(el); if (i >= 0) { select(i); el.scrollIntoView(); } });
+  const el = target(), start = panelOf(el);
+  select(start >= 0 ? start : 0);
+  if (start > 0) el.scrollIntoView(); // the hidden panel above moved the anchor
+})();
+
+// Configuratore: si carica solo quando lo chiedi.
+(() => {
+  'use strict';
+  const button = document.getElementById('load-flexi-builder');
+  const live = document.querySelector('.flexi-live');
+  const frame = live?.querySelector('iframe[data-flexi-src]');
   if (!button || !frame) return;
-  button.addEventListener("click", function () {
-    frame.hidden = false;
-    frame.src = frame.getAttribute("data-flexi-src");
-    button.closest(".flexi-intro").hidden = true;
+  button.addEventListener('click', () => {
+    frame.src = frame.dataset.flexiSrc;
+    live.hidden = false;
+    button.closest('.flexi-start').hidden = true;
+    live.scrollIntoView({ behavior: 'smooth', block: 'start' });
     frame.focus();
   }, { once: true });
 })();
@@ -30,7 +79,7 @@
   const bar = document.querySelector('[data-flexi-bar]');
   let rows = [], pieces = 0, subtotal = 0, summaryInView = false;
 
-  const showBar = () => { if (bar) bar.hidden = !pieces || summaryInView; };
+  const showBar = () => { if (bar) bar.hidden = !pieces || summaryInView || !summary.offsetParent; }; // not while its panel is closed
 
   const update = () => {
     const other = Math.max(0, Math.min(99, Math.floor(Number(otherQty.value)) || 0));
@@ -99,6 +148,7 @@
     empty.hidden = false;
   });
 
+  document.addEventListener('flexi-panel', showBar);
   if (bar && 'IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => { summaryInView = entry.isIntersecting; showBar(); }).observe(summary);
   }

@@ -560,8 +560,6 @@ button.btn{ font:inherit; font-weight:600; cursor:pointer; }
 .flexi-size-grid strong{ font:600 1.5rem 'Space Grotesk',sans-serif; color:var(--text); margin-top:6px; }
 .flexi-builder{ padding-top:24px; }
 .flexi-frame-card{ border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); overflow:hidden; }
-.flexi-intro{ padding:28px 24px; display:grid; gap:16px; justify-items:start; }
-.flexi-intro p{ margin:0; color:var(--text-dim); max-width:70ch; }
 .flexi-frame-card iframe{ display:block; width:100%; height:min(860px,85vh); border:0; background:#fff; color-scheme:light; }
 .flexi-builder .form-help{ margin-top:12px; }
 .flexi-promo{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px 32px; border:1px solid var(--border); border-radius:16px; background:var(--surface); padding:24px 26px; margin:8px 0 40px; }
@@ -574,16 +572,22 @@ button.btn{ font:inherit; font-weight:600; cursor:pointer; }
 }
 
 /* Flexi già pronti (flexi.html, flexi.js, schede-3d.js) */
-.gameboy-specs a{ color:inherit; text-underline-offset:3px; }
 .flexi-ready{ padding-top:28px; }
 .flexi-ready-intro{ color:var(--text-dim); max-width:70ch; }
 .flexi-ready .discount-strip{ margin:18px 0 0; }
-.flexi-grid{ padding:24px 0 28px; }
+.flexi-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; padding:24px 0 28px; }
+.flexi-card .info{ padding:12px 14px 14px; }
+.flexi-card h3{ font-size:.98rem; margin:0 0 2px; }
+.flexi-card .tag{ font-size:.7rem; padding:2px 9px; margin-bottom:8px; }
+.flexi-card .product-meta{ font-size:.74rem!important; margin:0 0 10px!important; }
+.flexi-card .price{ font-size:1.05rem; }
+.flexi-card .view-switch{ top:8px; left:8px; }
+.flexi-card .view-switch button{ padding:4px 10px; min-height:28px; }
 .flexi-card .info{ display:flex; flex-direction:column; align-items:flex-start; flex:1; }
-.flexi-card .price-row{ align-self:stretch; margin-top:auto; gap:12px; }
+.flexi-card .price-row{ align-self:stretch; margin-top:auto; gap:8px; flex-wrap:wrap; }
 .flexi-card.is-chosen{ border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
 .flexi-qty{ display:inline-flex; align-items:center; gap:4px; padding:3px; border:1px solid var(--border); border-radius:999px; background:var(--bg); }
-.flexi-qty button{ width:38px; height:38px; border:0; border-radius:50%; background:transparent; color:var(--text); font:600 1.15rem/1 'Inter',sans-serif; cursor:pointer; transition:background .2s; }
+.flexi-qty button{ width:34px; height:34px; border:0; border-radius:50%; background:transparent; color:var(--text); font:600 1.15rem/1 'Inter',sans-serif; cursor:pointer; transition:background .2s; }
 .flexi-qty button:hover{ background:var(--surface-2); }
 .flexi-qty button[data-step="1"]{ background:var(--accent); color:#fff; }
 .flexi-qty button[data-step="1"]:hover{ background:var(--accent-hover); }
@@ -616,4 +620,42 @@ button.btn{ font:inherit; font-weight:600; cursor:pointer; }
   .flexi-bar{ left:12px; right:12px; transform:none; justify-content:space-between; gap:10px; padding:6px 6px 6px 14px; font-size:.85rem; white-space:normal; line-height:1.3; }
   .flexi-bar a{ flex-shrink:0; white-space:nowrap; padding:9px 13px; }
   .flexi-summary{ padding:18px; }
+}
+
+/* Flexi: scelta in testa e configuratore (flexi.html, flexi.js) */
+.flexi-hero{ padding-bottom:8px; }
+.flexi-choice{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:26px; }
+.flexi-choice-card{ display:flex; align-items:center; gap:18px; padding:14px; border:1px solid var(--border); border-radius:16px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .2s, background .2s, box-shadow .2s; }
+.flexi-choice-card:hover{ border-color:#3a5a99; }
+.flexi-choice-card img{ flex:none; width:118px; height:118px; object-fit:cover; border-radius:11px; background:#e9ecf2; }
+.flexi-choice-body{ display:grid; gap:5px; }
+.flexi-choice-body strong{ font:600 1.2rem 'Space Grotesk',sans-serif; }
+.flexi-choice-body span{ font-size:.88rem; color:var(--text-dim); line-height:1.45; }
+.flexi-choice-body em{ font-style:normal; font-size:.82rem; font-weight:600; color:#bbd2ff; }
+.flexi-choice-card[aria-selected="true"]{ border-color:var(--accent); background:#101a2e; box-shadow:0 0 0 1px var(--accent), 0 12px 32px rgba(47,111,237,.18); }
+.flexi-choice-card[aria-selected="false"] img{ filter:saturate(.75) brightness(.85); }
+.flexi-ship{ margin:14px 0 0; font-size:.85rem; color:var(--text-dim); }
+.flexi-start{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; gap:28px; padding:28px; }
+.flexi-start-text{ display:grid; gap:16px; justify-items:start; }
+.flexi-start-text h2{ margin:0; font-size:clamp(1.35rem,2.6vw,1.8rem); }
+.flexi-howto{ margin:0; padding:0; list-style:none; counter-reset:passo; display:grid; gap:12px; }
+.flexi-howto li{ counter-increment:passo; position:relative; padding-left:42px; color:var(--text-dim); font-size:.92rem; line-height:1.5; }
+.flexi-howto li::before{ content:counter(passo); position:absolute; left:0; top:-2px; width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:var(--accent-soft); color:#bbd2ff; font:600 .85rem 'Space Grotesk',sans-serif; }
+.flexi-howto strong{ color:var(--text); font-weight:600; }
+.flexi-wand,.flexi-provider{ margin:0; font-size:.85rem; color:var(--text-dim); }
+.flexi-provider{ font-size:.76rem; }
+.flexi-start .btn{ font-size:1rem; padding:13px 26px; }
+.flexi-start-preview{ width:100%; height:auto; border-radius:12px; box-shadow:0 14px 40px rgba(0,0,0,.45); }
+.flexi-live{ scroll-margin-top:84px; }
+.flexi-live-help{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; margin:0; padding:10px 16px; font-size:.82rem; color:var(--text-dim); border-bottom:1px solid var(--border); }
+.flexi-live-help strong{ color:var(--text); font-weight:600; }
+.flexi-live-help a{ color:#91b6ff; text-underline-offset:3px; }
+@media(max-width:1000px){ .flexi-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:760px){
+  .flexi-choice{ grid-template-columns:1fr; gap:12px; }
+  .flexi-choice-card img{ width:88px; height:88px; }
+  .flexi-start{ grid-template-columns:1fr; padding:20px; }
+  .flexi-start-preview{ order:-1; max-height:240px; object-fit:cover; object-position:30% 60%; }
+  .flexi-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .flexi-live{ scroll-margin-top:140px; }
 }
