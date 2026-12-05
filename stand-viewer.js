@@ -5,11 +5,11 @@ import { OrbitControls } from './site_vendor/three/OrbitControls.js';
 import { RoomEnvironment } from './site_vendor/three/RoomEnvironment.js';
 import { toCreasedNormals } from './site_vendor/three/BufferGeometryUtils.js';
 
-const MODELS = 'site_models/espositori/';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Returns null when WebGL is not available. Call mount(element) before show(name).
-export function createStandViewer() {
+// Options: models folder, framing radius (mm) and print height (mm). Defaults fit the game-case stands.
+export function createStandViewer({ models = 'site_models/espositori/', radius = 80, height = 46 } = {}) {
   let box = null;
   let renderer;
   try {
@@ -29,7 +29,7 @@ export function createStandViewer() {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.3;
 
-  const R = 80; // every stand is 110-147 mm wide and 45 mm tall: one framing for all, so real sizes compare
+  const R = radius; // one framing for every model of a family, so real sizes compare
   const camera = new THREE.PerspectiveCamera(28, 1, 1, 3000);
   let current = null;
 
@@ -85,7 +85,7 @@ export function createStandViewer() {
   const rim = new THREE.DirectionalLight(0xffb066, 1.5); rim.position.set(R * 0.3, R, -R * 1.6);
   scene.add(key, fill, rim, new THREE.HemisphereLight(0x3a2f26, 0x000000, 0.45));
 
-  const target = new THREE.Vector3(0, 20, 0);
+  const target = new THREE.Vector3(0, height * 0.43, 0);
   const controls = new OrbitControls(camera, renderer.domElement);
   renderer.domElement.style.touchAction = 'pan-y'; // on phones a vertical swipe still scrolls the page
   controls.target.copy(target);
@@ -101,7 +101,7 @@ export function createStandViewer() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    dist = Math.max(80 / (tanV * camera.aspect), 40 / tanV); // the widest stand fits with a margin
+    dist = Math.max(R / (tanV * camera.aspect), R / 2 / tanV); // the widest model fits with a margin
   };
   resize();
   camera.position.set(0, target.y + dist * 0.3, dist);
@@ -162,7 +162,7 @@ export function createStandViewer() {
   };
   const load = name => {
     if (!cache.has(name)) {
-      const p = fetch(MODELS + name + '.p3d').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(parse);
+      const p = fetch(models + name + '.p3d').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(parse);
       p.catch(() => cache.delete(name)); // allow a retry later
       cache.set(name, p);
     }
@@ -196,13 +196,14 @@ export function createStandViewer() {
     }
     const k = (now / 1800) % 1; pulse.scale.setScalar(1 + k * 0.35); pulseMat.opacity = reduced ? 0 : 0.85 * (1 - k);
     const t = reduced ? 1 : Math.min(1, (now - printStart) / 2600);
-    const h = 46 * t, on = t < 1 && h > 0.3, flick = 0.9 + Math.sin(now / 45) * 0.1;
+    const top = Math.max(height, size.y + 0.5); // a model taller than the family height still prints to the very top, closed
+    const h = top * t, on = t < 1 && h > 0.3, flick = 0.9 + Math.sin(now / 45) * 0.1;
     clip.constant = h; cutU.value = h; cap.position.y = h; cap.visible = on;
     halo.visible = core.visible = on;
     halo.position.set(0, h, 0); core.position.set(0, h, 0);
     halo.scale.set(size.x * 1.45, 11, 1); core.scale.set(size.x * 1.12, 2.5, 1);
     halo.material.opacity = 0.95 * flick;
-    glowLight.position.set(0, h + 4, size.z * 0.6); glowLight.intensity = on ? 6000 * flick : 0;
+    glowLight.position.set(0, h + 4, size.z * 0.6); glowLight.intensity = on ? 6000 * (R / 80) ** 1.6 * flick : 0;
     glowU.value = t < 1 ? 1 : Math.max(0, 1 - (now - printStart - 2600) / 500); // the glow fades once printed
     if (current) {
       const s = Math.min(1, (now - spinStart) / 700), e = 1 - Math.pow(1 - s, 3);

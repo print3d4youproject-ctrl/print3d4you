@@ -1,6 +1,8 @@
-// Espositori giochi: pulsanti Foto / 3D sulle schede.
+// Pulsanti Foto / 3D sulle schede (espositori giochi, flexi già pronti).
 // Un solo visore 3D per pagina: si sposta nella scheda scelta, le altre tornano alla foto.
-import { createStandViewer } from './stand-viewer.js?v=20261203-schede';
+// Altre famiglie: schede con data-model="nome" dentro un contenitore con
+// data-models-dir="cartella/" data-radius="mm" data-height="mm".
+import { createStandViewer } from './stand-viewer.js?v=20261205-flexi';
 
 // ancora della scheda -> file del modello in site_models/espositori/
 const MODELS = {
@@ -13,7 +15,10 @@ const MODELS = {
   'espositore-nintendo-switch-2': 'switch2'
 };
 
-const cards = Object.keys(MODELS).map(id => document.getElementById(id)).filter(Boolean);
+const family = document.querySelector('[data-models-dir]');
+const options = family ? { models: family.dataset.modelsDir, radius: +family.dataset.radius, height: +family.dataset.height } : undefined;
+const cards = [...Object.keys(MODELS).map(id => document.getElementById(id)).filter(Boolean), ...document.querySelectorAll('.product-card[data-model]')];
+const modelOf = card => card.dataset.model || MODELS[card.id];
 let viewer;          // created on the first 3D click; null if WebGL is missing
 let active = null;   // card currently in 3D
 
@@ -30,7 +35,7 @@ const toPhoto = card => {
 
 const to3D = card => {
   if (viewer === undefined) {
-    viewer = createStandViewer();
+    viewer = createStandViewer(options);
     if (viewer) viewer.onFail = () => { const c = active; toPhoto(c); disable(); };
   }
   if (!viewer || viewer.failed) { disable(); return; }
@@ -49,7 +54,7 @@ const to3D = card => {
   viewer.onShown = () => layer.querySelector('.stage-loading')?.remove();
   viewer.onTouch = () => layer.querySelector('.stage-hint')?.classList.add('is-gone');
   viewer.mount(layer);
-  viewer.show(MODELS[card.id]).catch(() => {
+  viewer.show(modelOf(card)).catch(() => {
     if (active === card) toPhoto(card); // model not reachable: back to the photos
   });
 };

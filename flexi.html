@@ -7,7 +7,7 @@
 
 <link rel="stylesheet" href="privacy-ui.css?v=20261203-nero">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Flexi personalizzati stampati in 3D: scegli animale, colori, occhi e accessori nel configuratore e ricevi il tuo pet snodato. Spedizione in Italia.">
+<meta name="description" content="Flexi stampati in 3D: animaletti snodati già pronti da 2 € o da comporre nel configuratore scegliendo animale, colori, occhi e accessori. Spedizione in Italia.">
 <title>Flexi personalizzati | Print3D4You</title>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,20 +18,21 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Print3D4You by DAMA_Lab">
 <meta property="og:title" content="Flexi personalizzati | Print3D4You">
-<meta property="og:description" content="Componi il tuo pet snodato: animale, colori, occhi e accessori. Lo stampiamo in 3D e te lo spediamo.">
+<meta property="og:description" content="Animaletti snodati stampati in 3D: già pronti da 2 € o da comporre come vuoi tu.">
 <meta property="og:url" content="https://www.print3d4you.it/flexi.html">
-<meta property="og:image" content="https://www.print3d4you.it/site_images/condivisione/home.jpg">
+<meta property="og:image" content="https://www.print3d4you.it/site_images/condivisione/flexi.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site_fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=20261205-flexi">
+<link rel="stylesheet" href="styles.css?v=20261205-pronti">
 
 <script src="analytics-preferences.js?v=20261201-consent"></script>
 
 <script src="tracking.js?v=20261201-consent" defer></script><script src="catalogo.js?v=20261202-seo" defer></script>
 <script src="site.js?v=20261205-flexi" defer></script>
-<script src="flexi.js?v=20261205" defer></script>
+<script src="flexi.js?v=20261205-pronti" defer></script>
+<script type="module" src="schede-3d.js?v=20261205-flexi"></script>
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -59,20 +60,184 @@
       <div class="breadcrumb"><a href="index.html">Catalogo</a> / Flexi personalizzati</div>
       <span class="eyebrow">Print3D4You · Flexi personalizzati</span>
       <h1>Il tuo flexi, come lo vuoi tu.</h1>
-      <p class="lead">Animaletti snodati stampati in 3D. Scegli l’animale, i colori, gli occhi e gli accessori: noi lo stampiamo e te lo spediamo.</p>
-      <div class="gameboy-specs"><span>Tre misure: piccolo, medio, grande</span><span>Fino a 5 colori</span><span>Spedizione 5,50 € · solo in Italia</span></div>
+      <p class="lead">Animaletti snodati stampati in 3D. Prendi uno di quelli già pronti oppure componi il tuo: animale, colori, occhi e accessori.</p>
+      <div class="gameboy-specs"><span><a href="#gia-pronti">Già pronti da 2 €</a></span><span><a href="#configuratore">Su misura: tre misure, fino a 5 colori</a></span><span>Spedizione 5,50 € · solo in Italia</span></div>
     </div>
   </section>
 
+  <section class="wrap flexi-ready" id="gia-pronti" aria-labelledby="flexi-pronti">
+    <h2 id="flexi-pronti">Già pronti</h2>
+    <p class="flexi-ready-intro">Undici flexi già stampati, nella misura piccola. Si snodano e si muovono tra le dita: stanno bene sulla scrivania, in tasca o come pensierino. Stampati in PLA, nei colori che vedi in foto.</p>
+    <div class="discount-strip"><span><strong>2 €</strong> l’uno</span><span><strong>12 €</strong> tutti e 11</span><span><strong>Altri colori</strong> 3 € l’uno · 20 € ogni 10</span><small>Spedizione 5,50 € in Italia.</small></div>
+    <div class="product-grid flexi-grid" data-models-dir="site_models/flexi/" data-radius="28" data-height="22">
+      <article class="product-card flexi-card flexi-pack" id="flexi-pacchetto" data-flexi-item="Pacchetto con tutti e 11" data-price="1200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/gruppo.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="1080" height="1350" src="site_images/flexi/gruppo.webp" alt="Gli 11 flexi già pronti su un tavolo di legno"></a>
+        <template class="product-photos"><a href="site_images/flexi/gruppo-rosa.webp">Gli 11 flexi su fondo rosa</a><a href="site_images/flexi/busta.webp">I flexi nella busta</a></template>
+        <div class="info">
+          <span class="tag">Pacchetto</span>
+          <h3>Tutti e 11</h3>
+          <p class="product-meta">Un flexi per tipo, nei colori delle foto: risparmi 10 € rispetto ai singoli.</p>
+          <div class="price-row"><span class="price">12 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità pacchetto con tutti e 11"><button type="button" data-step="-1" aria-label="Togli un pacchetto">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un pacchetto">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-granchietto" data-model="granchio" data-flexi-item="Granchietto" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/granchio.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/granchio.webp" alt="Flexi granchio rosso con chele nere"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Granchietto</h3>
+          <p class="product-meta">PLA · circa 5,5 × 4 cm · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Granchietto"><button type="button" data-step="-1" aria-label="Togli un Granchietto">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Granchietto">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-paperella" data-model="papera" data-flexi-item="Paperella" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/papera.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/papera.webp" alt="Flexi papera bianca con becco arancione"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Paperella</h3>
+          <p class="product-meta">PLA · circa 3,1 × 5,2 cm · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Paperella"><button type="button" data-step="-1" aria-label="Togli un Paperella">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Paperella">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-gattino" data-model="gattino" data-flexi-item="Gattino" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/gattino.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/gattino.webp" alt="Flexi gattino arancione con strisce e occhi sorridenti"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Gattino</h3>
+          <p class="product-meta">PLA · circa 2,8 × 4,9 cm · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Gattino"><button type="button" data-step="-1" aria-label="Togli un Gattino">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Gattino">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-elefantino" data-model="elefante" data-flexi-item="Elefantino" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/elefante.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/elefante.webp" alt="Flexi elefantino grigio con orecchie rosa"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Elefantino</h3>
+          <p class="product-meta">PLA · circa 3,2 × 5,7 cm · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Elefantino"><button type="button" data-step="-1" aria-label="Togli un Elefantino">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Elefantino">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-topino" data-model="topino" data-flexi-item="Topino" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/topino.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/topino.webp" alt="Flexi topino grigio con orecchie rosa"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Topino</h3>
+          <p class="product-meta">PLA · circa 2,8 × 5,4 cm · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Topino"><button type="button" data-step="-1" aria-label="Togli un Topino">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Topino">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-maialino" data-model="maialino" data-flexi-item="Maialino" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/maialino.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/maialino.webp" alt="Flexi maialino rosa"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Maialino</h3>
+          <p class="product-meta">PLA · circa 3,1 × 5,1 cm · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Maialino"><button type="button" data-step="-1" aria-label="Togli un Maialino">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Maialino">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-bruchino" data-model="bruco" data-flexi-item="Bruchino" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/bruco.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/bruco.webp" alt="Flexi bruco azzurro con strisce rosse e bianche"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Bruchino</h3>
+          <p class="product-meta">PLA · circa 2,4 × 5,7 cm · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Bruchino"><button type="button" data-step="-1" aria-label="Togli un Bruchino">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Bruchino">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-pappagallino" data-model="pappagallino" data-flexi-item="Pappagallino" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/pappagallino.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/pappagallino.webp" alt="Flexi pappagallino blu con becco giallo"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Pappagallino</h3>
+          <p class="product-meta">PLA · circa 4 × 5,9 cm · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Pappagallino"><button type="button" data-step="-1" aria-label="Togli un Pappagallino">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Pappagallino">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-cinghialino" data-model="cinghiale" data-flexi-item="Cinghialino" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/cinghiale.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/cinghiale.webp" alt="Flexi cinghiale beige con strisce marroni e zanne bianche"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Cinghialino</h3>
+          <p class="product-meta">PLA · circa 2,8 × 5,1 cm · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Cinghialino"><button type="button" data-step="-1" aria-label="Togli un Cinghialino">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Cinghialino">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-lumachina" data-model="lumaca" data-flexi-item="Lumachina" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/lumaca.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/lumaca.webp" alt="Flexi lumaca color terracotta con antenne nere"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Lumachina</h3>
+          <p class="product-meta">PLA · circa 1,9 × 5,6 cm · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Lumachina"><button type="button" data-step="-1" aria-label="Togli un Lumachina">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Lumachina">+</button></div>
+          </div>
+        </div>
+      </article>
+      <article class="product-card flexi-card" id="flexi-dinosauretto" data-flexi-item="Dinosauretto" data-price="200">
+        <a class="img-wrap" data-product-image href="site_images/flexi/dinosauro.webp" aria-label="Ingrandisci immagine prodotto"><img loading="lazy" decoding="async" width="640" height="640" src="site_images/flexi/dinosauro.webp" alt="Flexi dinosauro verde"></a>
+        <div class="info">
+          <span class="tag">Già pronto</span>
+          <h3>Dinosauretto</h3>
+          <p class="product-meta">PLA · misura piccola · colori come in foto</p>
+          <div class="price-row"><span class="price">2 €</span>
+            <div class="flexi-qty" role="group" aria-label="Quantità Dinosauretto"><button type="button" data-step="-1" aria-label="Togli un Dinosauretto">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Aggiungi un Dinosauretto">+</button></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="flexi-summary" id="richiesta-flexi" aria-labelledby="flexi-richiesta">
+      <h3 id="flexi-richiesta">La tua richiesta</h3>
+      <p class="flexi-empty" data-flexi-empty role="status">Scegli i flexi con il pulsante + sulle schede.</p>
+      <ul class="flexi-lines" data-flexi-lines hidden></ul>
+      <p class="flexi-tip" data-flexi-tip hidden>Ne vuoi tanti? Il pacchetto con tutti e 11 costa 12 €.</p>
+      <div class="flexi-other">
+        <h4>Li vuoi in altri colori?</h4>
+        <p>Stessi animali, stampati nei colori che scegli tu: 3 € l’uno, 20 € ogni 10 pezzi.</p>
+        <label>Quanti flexi in altri colori<input type="number" id="flexi-other-qty" min="0" max="99" value="0" inputmode="numeric"></label>
+        <label><span class="quote-field-title">Quali animali e quali colori</span><textarea id="flexi-other-notes" rows="2" maxlength="500" placeholder="Es. 2 gattini neri e 1 paperella gialla"></textarea></label>
+      </div>
+      <label><span class="quote-field-title">Note <small>(facoltative)</small></span><textarea id="flexi-notes" rows="2" maxlength="500"></textarea></label>
+      <dl class="flexi-total">
+        <div><dt>Flexi</dt><dd data-flexi-subtotal>0,00 €</dd></div>
+        <div><dt>Spedizione in Italia</dt><dd>5,50 €</dd></div>
+        <div class="is-total"><dt>Totale indicativo</dt><dd data-flexi-total>—</dd></div>
+      </dl>
+      <a class="btn btn-primary flexi-send" data-flexi-email href="mailto:print3d4you.project@gmail.com?subject=Informazioni%20-%20Flexi%20gia%20pronti">Chiedi informazioni via email</a>
+      <p class="quote-hint">Richiesta senza impegno di acquisto: ti confermiamo via email disponibilità, totale e come pagare.</p>
+    </section>
+  </section>
+
+  <div class="flexi-bar" data-flexi-bar hidden><span data-flexi-bar-text></span><a href="#richiesta-flexi">Vai alla richiesta →</a></div>
+
   <section class="wrap flexi-prices" aria-labelledby="flexi-prezzi">
-    <h2 id="flexi-prezzi">Quanto costa</h2>
+    <h2 id="flexi-prezzi">Su misura: quanto costa</h2>
     <p>Il prezzo esatto compare nel configuratore mentre componi il tuo flexi: dipende da misura, numero di segmenti del corpo e colori. Per esempio, un gattino con un segmento e 3 colori:</p>
     <div class="flexi-size-grid">
       <div><span class="flexi-size">Piccolo</span><span class="flexi-dim">circa 2,8 × 4,9 cm</span><strong>4,00 €</strong></div>
       <div><span class="flexi-size">Medio</span><span class="flexi-dim">circa 4,1 × 7 cm</span><strong>6,00 €</strong></div>
       <div><span class="flexi-size">Grande</span><span class="flexi-dim">circa 8,1 × 14 cm</span><strong>13,50 €</strong></div>
     </div>
-    <div class="discount-strip"><span><strong>3–4 flexi</strong> −10%</span><span><strong>5 o più flexi</strong> −20%</span><small>Portachiavi o magnete +0,50 €. Sconto sui flexi, spedizione esclusa.</small></div>
+    <div class="discount-strip"><span><strong>3–4 flexi</strong> −10%</span><span><strong>5 o più flexi</strong> −20%</span><small>Portachiavi o magnete +0,50 €. Sconto sui flexi composti nel configuratore, spedizione esclusa.</small></div>
   </section>
 
   <section class="wrap flexi-builder" id="configuratore" aria-labelledby="flexi-configuratore">
@@ -92,7 +257,7 @@
 
   <section class="block" aria-labelledby="flexi-come">
     <div class="wrap">
-      <h2 id="flexi-come">Come funziona</h2>
+      <h2 id="flexi-come">Come funziona il configuratore</h2>
       <div class="work-grid">
         <article><span class="step-number">01</span><h3>Componi</h3><p>Scegli l’animale, la misura, i colori e i dettagli. Puoi aggiungere un portachiavi o un magnete.</p></article>
         <article><span class="step-number">02</span><h3>Premi “Create order”</h3><p>Il modulo è in inglese: indica nome, email, telefono, indirizzo di spedizione e quantità. Nelle note puoi scrivere richieste particolari.</p></article>
@@ -106,7 +271,8 @@
     <section class="legal-mini" aria-labelledby="flexi-info">
       <h2 id="flexi-info">Informazioni importanti</h2>
       <p>I dati che inserisci nel modulo d’ordine (nome, email, telefono, indirizzo) sono raccolti da Cute Flexi Maker, il servizio che fornisce il configuratore, e ci vengono trasmessi per gestire la tua richiesta. Per il trattamento da parte loro vedi l’informativa sul sito del fornitore.</p>
-      <p>L’invio del modulo è una richiesta: diventa un ordine solo dopo la nostra conferma via email e il tuo pagamento. I flexi sono stampati in PLA e contengono parti piccole.</p>
+      <p>Per i flexi già pronti la richiesta parte dal tuo programma di posta: il sito non raccoglie dati.</p>
+      <p>L’invio del modulo o dell’email è una richiesta: diventa un ordine solo dopo la nostra conferma via email e il tuo pagamento. I flexi sono stampati in PLA e contengono parti piccole.</p>
       <p>Il venditore è <strong>DAMA_Lab</strong>. Per domande scrivi a <a href="mailto:print3d4you.project@gmail.com">print3d4you.project@gmail.com</a>.</p>
     </section>
   </div>
