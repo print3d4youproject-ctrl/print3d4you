@@ -210,6 +210,7 @@
       return { name: product.name, category: product.type === 'giochi' ? 'Espositori giochi' : 'Stand console', href: (product.type === 'giochi' ? 'espositori-giochi.html' : 'espositori-console.html') + '#' + slug(name) };
     });
     gameBoys.forEach(product => entries.push({ name: product.name, category: 'Game Boy personalizzati', href: 'game-boy.html#' + product.id }));
+    entries.push({ name: 'Flexi personalizzati', category: 'Animaletti snodati da comporre', href: 'flexi.html' });
     ['Inter','Milan','Juve','Napoli'].forEach(team => entries.push({ name: 'Quadro ' + team, category: 'Quadri', href: 'quadri.html#quadro-' + team.toLowerCase() }));
     const normalise = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/play\s*station/g, 'ps').replace(/nintendo\s*switch/g, 'switch').replace(/game\s*boy/g, 'gameboy').replace(/juventus/g, 'juve').replace(/[^a-z0-9]+/g, ' ').trim();
     const updateSearch = () => {
