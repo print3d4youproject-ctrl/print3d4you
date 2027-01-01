@@ -115,7 +115,7 @@
     if (notes.value.trim()) text.push('Note: ' + notes.value.trim());
     const body = 'Ciao DAMA_Lab, sono interessato e vorrei maggiori informazioni:\r\n\r\n' + emailText(text.join('\r\n')) +
       '\r\n\r\nRichiesta senza impegno di acquisto.\r\nLocalita di consegna (facoltativa):\r\n';
-    email.href = 'mailto:print3d4you.project@gmail.com?subject=' + encodeURIComponent('Informazioni - Flexi gia pronti') + '&body=' + encodeURIComponent(body);
+    email.href = 'mailto:info@print3d4you.it?subject=' + encodeURIComponent('Informazioni - Flexi gia pronti') + '&body=' + encodeURIComponent(body);
 
     if (bar) bar.querySelector('[data-flexi-bar-text]').textContent = pieces + ' flexi · ' + money(subtotal) + ' + spedizione';
     showBar();

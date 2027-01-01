@@ -393,7 +393,7 @@
     const summary = ['Prodotto: ' + name, ...rows.map(([label, value]) => label + ': ' + value)].join('\r\n');
     const subject = "Informazioni - " + emailText(name);
     const body = 'Ciao DAMA_Lab, sono interessato e vorrei maggiori informazioni:\r\n\r\n' + emailText(summary) + '\r\n\r\nRichiesta senza impegno di acquisto.\r\nLocalita di consegna (facoltativa):\r\n';
-    return 'mailto:print3d4you.project@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    return 'mailto:info@print3d4you.it?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
   document.querySelectorAll('[data-console-request]').forEach(form => {
